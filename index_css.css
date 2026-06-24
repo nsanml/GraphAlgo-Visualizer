@@ -1,0 +1,225 @@
+html,body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background-color: #E9E4D4;
+}
+
+.div1 {
+    height: calc(100vh - 60px);
+    background: #F5F5DC;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin: 15px;
+}
+
+.alg_but {
+    width: 210px;
+    height: 50px;
+    font-size: 13px;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    background-color: #3D5A50;
+    color: #fff8dc;
+    border: 1px solid #8b4513;
+    border-bottom: 4px solid #5d4037;
+    border-radius: 6px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.alg_but:hover {
+    background-color: #2C423B;
+    transform: translateY(1px);
+}
+
+.alg_but.selected {
+    background-color: #A94442 !important;
+    border-color: #843534 !important;
+    border-bottom: 2px solid #5d201e !important;
+    color: #fff !important;
+}
+
+
+.alg_bilgi {
+    padding-top: 15px;
+    border-top: 1px dashed #D2B48C;
+    margin-top: 20px;
+    width: 100%;
+}
+
+.baslik {
+    color: #A94442;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #A94442;
+    padding-bottom: 3px;
+}
+
+.alg_bilgi p {
+    color: #3D5A50;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+mark {
+    background-color: #f4eeb1;
+}
+/*-------------------------------------------------------------------------------------------------*/
+.whiteboard {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: right;
+    background: transparent;
+}
+
+.whiteboard-main {
+    width: 100%;
+    height: 480px;
+    background-color: #ffffff;
+    border: 14px solid #3D5A50;
+    border-radius: 10px;
+    box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.1), 0 10px 30px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 5;
+}
+
+.whiteboard-main::after {
+    content: '';
+    position: absolute;
+    bottom: -22px;
+    left: 10%;
+    right: 10%;
+    height: 12px;
+    background: #5D4037;
+    border-radius: 0 0 10px 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+#edgeModal {
+    background: #fdfdfd !important;
+    border: 3px solid #3D5A50 !important;
+    border-radius: 12px !important;
+    padding: 20px !important;
+    font-family: 'Georgia', serif;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+#edgeModal h6 {
+    color: #D4818F;
+    font-weight: bold;
+    border-bottom: 2px dashed #D4818F;
+    padding-bottom: 8px;
+    margin-bottom: 15px;
+}
+
+.whiteboard-controls {
+    margin-top: 35px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: rgba(61, 90, 80, 0.15);
+    padding: 12px 25px;
+    border-radius: 50px;
+}
+
+.whiteboard-controls button {
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.toolbar_btn {
+    width: 150px;
+    height: 50px;
+    font-size: 13px;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    background-color: #3D5A50;
+    color: #fff8dc;
+    border: 1px solid #3D5A50;
+    border-radius: 6px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    cursor: pointer;
+    margin-bottom: 5px;
+}
+/*-----------------------------------------------------------------------------------------------------------*/
+.notebook-container {
+    width: 100%;
+    max-width: 500px;
+    height: calc(100vh - 60px);
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    position: relative;
+    border-radius: 8px;
+    background-image: linear-gradient(transparent 29px, #d1e1f0 30px);
+    background-size: 100% 30px;
+    padding-top: 30px;
+    margin-right: 100px;
+}
+
+.vertical-line {
+    position: absolute;
+    top: 0;
+    left: 45px;
+    width: 2px;
+    height: 100%;
+    background-color: #ffb3b3;
+    z-index: 1;
+}
+
+.content-area {
+    padding: 0 20px 30px 60px;
+    line-height: 30px;
+    font-family: 'Times New Roman', 'times', sans-serif;
+    font-size: 18px;
+    color: #333;
+    word-wrap: break-word;
+    min-height: 300px;
+}
+/*--------------------------------------------------------------------------------------*/
+#edgeModal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    width: 280px;
+    background-color: #fdf6bc;
+    padding: 20px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+    border-left: 2px solid #ffadad;
+    border-radius: 2px;
+    font-family: 'Courier New', Courier, monospace;
+    background-image: linear-gradient(#e1d996 1px, transparent 1px);
+    background-size: 100% 25px;
+    line-height: 25px;
+}
+/*--------------------------------------------------------------------------------------------------*/
+.tebesir-alani {
+    width: 100%;
+    min-height: 400px;
+    background-color: #2b3d2b;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.1) 1px,
+            transparent 1px);
+    background-size: 100% 30px;
+    cursor: url('tebesir.png'), auto;
+}
